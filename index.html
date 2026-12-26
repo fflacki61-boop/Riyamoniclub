@@ -128,7 +128,7 @@
         <div class="msg-box" style="margin-bottom: 20px;">We Just Sent Your Access Code - Check your Telegram!</div>
         
         <div class="otp-row" id="otp-boxes">
-            <div class="otp-box"></div><div class="otp-box"></div><div class="otp-box"></div><div class="otp-box"></div><div class="otp-box"></div>
+            <div class="otp-box"></div><div class="otp-box"></div><div class="otp-box"></div><div class="otp-box"></div><div class="otp-box"></div><div class="otp-box"></div>
         </div>
 
         <button class="action-btn show-code-btn" onclick="openTelegram()">Show my code 📲</button>
@@ -273,12 +273,12 @@
 
         function pressKey(val) {
             if(val === 'del') otpCode = otpCode.slice(0, -1);
-            else if (otpCode.length < 5) otpCode += val;
+            else if (otpCode.length < 6) otpCode += val; // এখানে ৫ থেকে ৬ করা হলো
             
             let boxes = document.querySelectorAll('#otp-boxes .otp-box');
-            for(let i=0; i<5; i++) boxes[i].innerText = otpCode[i] || "";
+            for(let i=0; i<6; i++) boxes[i].innerText = otpCode[i] || ""; // লুপ ৫ থেকে ৬ করা হলো
 
-            if(otpCode.length === 5) verifyOTP();
+            if(otpCode.length === 6) verifyOTP(); // ৫ ঘর পূর্ণ হলে অটো ভেরিফাই হবে
         }
 
         async function verifyOTP() {
